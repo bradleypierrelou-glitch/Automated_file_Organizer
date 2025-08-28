@@ -1,3 +1,78 @@
-# Default ignored files
 /shelf/
 /workspace.xml
+
+# File: file_organizer_Bradley.py
+# Project: CSIS2101 Assignment - File Organizer
+# Author: Bradley Pierre-Louis
+# History: Version 1.0 August 18, 2025
+# Program: This program organizes files into folders based on file type
+# inside a selected directory. It checks each file and moves it into
+# 'text files', 'py files', or 'zip files' folders as needed.
+
+# I [Input]:
+# - A folder path provided in the code.
+# - Files within that folder, with varying file extensions (.py, .txt, .zip).
+
+# P [Processing]:
+# - Check if the needed folders exist; if not, create them.
+# - Loop through every item in the folder:
+#     • If it's a file, check its extension.
+#     • If it's .py, move to 'py files'.
+#     • If it's .txt, move to 'text files'.
+#     • If it's .zip, move to 'zip files'.
+#       I added. java files as well 'zip files'. ( this can be explaned even more )
+# - Skip directories and unsupported file types.
+
+# O [Output]:
+# - Files will be relocated into their respective folders.
+# - The folder will be cleaner and organized by file type.
+
+# This project can be later developed to handle my Java files for winter 2025 and future classes.
+
+import os
+import shutil
+
+# Set the path
+path = r""  #-------------------------------put in your file address
+
+# Get list of files and folders in the path
+file_names = os.listdir(path)
+
+# Define folder names
+folder_names = ['text files', 'py files', 'zip files', 'java files'] #---------add in File type.
+
+# Create folders if they don't exist
+for folder in folder_names:
+    folder_path = os.path.join(path, folder)
+    if not os.path.exists(folder_path):
+        os.makedirs(folder_path)
+        print(f"Created folder: {folder_path}")
+
+# Move files based on extension
+for file in file_names:
+    full_file_path = os.path.join(path, file)
+
+    # Skip folders
+    if os.path.isdir(full_file_path):
+        print(f"Skipping folder: {file}")
+        continue
+
+    file_lower = file.lower()
+    if file_lower.endswith('.py'):
+        dest = os.path.join(path, 'py files', file)
+        print(f"Moving {file} to py files")
+        shutil.move(full_file_path, dest)
+    elif file_lower.endswith('.zip'):
+        dest = os.path.join(path, 'zip files', file)
+        print(f"Moving {file} to zip files")
+        shutil.move(full_file_path, dest)
+    elif file_lower.endswith('.txt'):
+        dest = os.path.join(path, 'text files', file)
+        print(f"Moving {file} to text files")
+        shutil.move(full_file_path, dest)
+    elif file_lower.endswith('.java'):
+        dest = os.path.join(path, 'java files', file)
+        print(f"Moving {file} to java files")
+        shutil.move(full_file_path, dest)
+    else:
+        print(f"No matching folder for {file}")
